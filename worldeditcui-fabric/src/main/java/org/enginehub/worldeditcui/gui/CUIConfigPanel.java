@@ -51,8 +51,8 @@ public class CUIConfigPanel extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(gfx, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        super.extractRenderState(gfx);
         gfx.centeredText(this.font, screenTitle, this.width / 2, 8, 0xFFFFFF);
     }
 }
