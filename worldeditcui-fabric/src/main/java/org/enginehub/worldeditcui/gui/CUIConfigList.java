@@ -104,12 +104,12 @@ public class CUIConfigList extends ContainerObjectSelectionList<CUIConfigList.Co
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor gfx, int mouseX, int mouseY, boolean isMouseOver, float partialTick) {
-            super.extractContent(gfx, mouseX, mouseY, isMouseOver, partialTick);
+        public void extractContent(GuiGraphicsExtractor gfx, boolean isMouseOver) {
+            super.extractContent(gfx, isMouseOver);
 
             this.toggleBotton.setX(getRowLeft() + 105);
             this.toggleBotton.setY(getY());
-            this.toggleBotton.extractRenderState(gfx, mouseX, mouseY, partialTick);
+            this.toggleBotton.extractRenderState(gfx);
         }
     }
 
@@ -181,11 +181,11 @@ public class CUIConfigList extends ContainerObjectSelectionList<CUIConfigList.Co
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor gfx, int mouseX, int mouseY, boolean isMouseOver, float partialTick) {
-            super.extractContent(gfx, mouseX, mouseY, isMouseOver, partialTick);
+        public void extractContent(GuiGraphicsExtractor gfx, boolean isMouseOver) {
+            super.extractContent(gfx, isMouseOver);
             this.textField.setX(getRowLeft() + 105);
             this.textField.setY(getY());
-            this.textField.extractRenderState(gfx, mouseX, mouseY, partialTick);
+            this.textField.extractRenderState(gfx);
         }
     }
 
@@ -212,7 +212,7 @@ public class CUIConfigList extends ContainerObjectSelectionList<CUIConfigList.Co
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor gfx, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor gfx, boolean hovered) {
             // new API handles entry position internally
             int left = this.getX();
             int top = this.getY(); // or getRowTop()
@@ -221,11 +221,11 @@ public class CUIConfigList extends ContainerObjectSelectionList<CUIConfigList.Co
 
             this.textField.setX(textLeft);
             this.textField.setY(top);
-            this.textField.extractRenderState(gfx, mouseX, mouseY, partialTick);
+            this.textField.extractRenderState(gfx);
 
             this.resetButton.setX(left + 190);
             this.resetButton.setY(top);
-            this.resetButton.extractRenderState(gfx, mouseX, mouseY, partialTick);
+            this.resetButton.extractRenderState(gfx);
         }
 
         protected abstract void updateFromConfig();

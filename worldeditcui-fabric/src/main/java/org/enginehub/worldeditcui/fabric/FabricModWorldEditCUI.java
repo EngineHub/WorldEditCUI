@@ -17,7 +17,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.minecraft.client.KeyMapping;
@@ -102,8 +102,8 @@ public final class FabricModWorldEditCUI implements ModInitializer {
             // We need to store this for later use during actual render.
             this.onEndExtraction(ctx);
         });
-        LevelRenderEvents.END_MAIN.register(ctx -> {
-            this.onPostRenderEntities(ctx);
+        LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {
+            this.onCollectSubmits(ctx);
         });
     }
 
@@ -180,7 +180,7 @@ public final class FabricModWorldEditCUI implements ModInitializer {
         this.lastPartialTicks = ctx.deltaTracker().getRealtimeDeltaTicks();
     }
 
-    public void onPostRenderEntities(final LevelRenderContext ctx) {
+    public void onCollectSubmits(final LevelSubmitContext ctx) {
         if (this.visible) {
             this.worldRenderListener.onRender(lastPartialTicks, ctx.submitNodeCollector(), ctx.poseStack());
         }

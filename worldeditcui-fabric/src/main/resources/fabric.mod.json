@@ -56,7 +56,7 @@
     "fabric-screen-api-v1": ">=1.0.9",
     "fabric-resource-loader-v1": "*",
     "fabric-transitive-access-wideners-v1": "*",
-    "minecraft": ">=26.3"
+    "minecraft": ">=26.4"
   },
   "suggests": {
     "iris": ">=1.11.0",
